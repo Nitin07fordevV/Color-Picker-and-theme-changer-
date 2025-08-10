@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Picker & Theme Switcher</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-red-500 text-black min-h-screen flex flex-col items-center justify-center transition-colors duration-500">
+
+  <!-- Title -->
+  <h1 class="text-3xl font-bold mb-6">🎨 Color Picker & Theme Switcher</h1>
+
+  <!-- Color Picker -->
+  <input type="color" id="colorPicker" class="w-20 h-12 rounded mb-6 cursor-pointer border" />
+  
+
+  <!-- Buttons -->
+  <div class="flex gap-4">
+    <button id="applyColor" class="px-4 py-2 rounded bg-blue-500 text-white hover:bg-blue-600 transition">Apply Color</button>
+    <button id="toggleTheme" class="px-4 py-2 rounded bg-gray-800 text-white hover:bg-gray-900 transition">Switch Theme</button>
+  </div>
+
+  <script>
+    const colorPicker = document.getElementById('colorPicker');
+    const applyColorBtn = document.getElementById('applyColor');
+    const toggleThemeBtn = document.getElementById('toggleTheme');
+    const body = document.body;
+
+    // Apply picked color to background
+    applyColorBtn.addEventListener('click', () => {
+      body.style.backgroundColor=colorPicker.value;
+    });
+
+    // Toggle between light and dark mode
+    toggleThemeBtn.addEventListener('click', () => {
+      body.classList.toggle('text-black');
+      body.classList.toggle('text-white');
+     
+    });
+  </script>
+
+</body>
+</html>
